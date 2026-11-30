@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Seo from '../../components/layout/Seo'
 import PageIntro from '../../components/ui/PageIntro'
 import MarketsTable from '../../components/ui/MarketsTable'
@@ -29,6 +30,10 @@ export default function Marches({ rows }) {
           <p>
             Les indices boursiers sont publiés hors dividendes. Un ETF qui réinvestit les dividendes a fait mieux que l’indice affiché ici.
             Les performances passées ne préjugent pas des performances futures.
+          </p>
+          <p>
+            Combien de temps chaque marché a-t-il mis à retrouver son sommet après 2008, le Covid ou 2022 ? Réponse dans l’étude{' '}
+            <Link href="/marches/chutes-historiques">chutes des marchés et temps de rattrapage</Link>.
           </p>
           <h2 id="sources">D’où viennent les cours en direct</h2>
           <p>

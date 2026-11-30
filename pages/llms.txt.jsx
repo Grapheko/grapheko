@@ -26,6 +26,7 @@ Les chiffres des fiches et simulateurs sont recalculés automatiquement à parti
 - [Test d’éligibilité LEP](${SITE}/simulateurs/eligibilite-lep): plafonds 2026 de revenu fiscal de référence selon les parts et le lieu de vie, gain face au Livret A
 
 ## Marchés (performances en euros, pire baisse historique, FAQ chiffrée)
+- [Étude : chutes des marchés et temps de rattrapage](${SITE}/marches/chutes-historiques): plus fortes chutes de chaque actif, chute et temps de retour au sommet pendant la crise de 2008, le Covid et 2022, part des périodes de 1, 5 et 10 ans terminées en hausse ; en euros, clôtures mensuelles, mise à jour chaque mois, données en CSV
 ${ASSETS.map((a) => `- [${a.name}](${SITE}/marches/${a.slug}): ${a.intro.split('. ')[0]}.`).join('\n')}
 
 ## Glossaire

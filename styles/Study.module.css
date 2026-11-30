@@ -1,0 +1,32 @@
+.meta { margin-top: 20px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-muted); }
+.h2 { font-size: var(--fs-xl); letter-spacing: -0.02em; margin: 0 0 14px; }
+.h3 { font-size: var(--fs-lg); letter-spacing: -0.015em; margin: 0 0 12px; }
+.section { margin-top: clamp(48px, 5.5vw, 80px); }
+.intro { max-width: 66ch; font-size: var(--fs-md); line-height: 1.6; margin: 0 0 20px; color: var(--fg-muted); }
+.note { margin-top: 12px; font-size: var(--fs-xs); color: var(--fg-muted); max-width: 90ch; line-height: 1.55; }
+.faint { color: var(--fg-faint); font-weight: 400; }
+.fam { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--fg-faint); }
+
+.findings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.finding { border-top: 2px solid var(--encre); padding-top: 14px; display: grid; align-content: start; gap: 6px; }
+.finding:first-child { background: var(--lichen); border-top-color: var(--lichen); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: 14px 16px 18px; color: var(--encre); }
+.findingLabel { font-size: var(--fs-sm); font-weight: 600; color: inherit; opacity: .8; }
+.findingFigure { font-size: clamp(2rem, 1.2rem + 2vw, 3rem); line-height: 1; }
+.findingText { font-size: var(--fs-sm); line-height: 1.5; }
+
+.crisis { margin-top: 24px; }
+.wide th, .wide td { white-space: nowrap; }
+.wide thead th { white-space: normal; min-width: 7ch; }
+.group th { padding-top: 22px !important; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); border-bottom: 1.5px solid var(--encre) !important; }
+
+.cite { background: var(--lichen); color: var(--encre); border-radius: var(--r-panel); padding: clamp(24px, 3vw, 36px); display: grid; gap: 12px; justify-items: start; }
+.citation { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-sm); background: rgba(255, 255, 255, .55); border-radius: 12px; padding: 12px 14px; user-select: all; overflow-wrap: anywhere; max-width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 900px) {
+  .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .findings { grid-template-columns: minmax(0, 1fr); }
+}
+.plain td:nth-child(3) { font-weight: 400; }
