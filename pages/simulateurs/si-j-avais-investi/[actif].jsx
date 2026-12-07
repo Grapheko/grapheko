@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import Seo, { fitTitle } from '../../../components/layout/Seo'
+import Seo, { fitTitle, fitDesc } from '../../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../../components/ui/PageIntro'
 import { toolJsonLd } from '../../../lib/jsonld'
 import LineChart from '../../../components/ui/LineChart'
@@ -62,7 +62,10 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
     <>
       <Seo
         title={fitTitle(`Et si tu avais investi 1 000 € ${onAsset(asset)} ?`, `1 000 € investis ${onAsset(asset)} : simulateur`)}
-        description={`Ce que vaudrait aujourd’hui un investissement unique ${onAsset(asset)}, selon la date d’achat : valeur, rendement annuel et pire baisse, calculés sur les vrais cours en euros.`}
+        description={fitDesc(
+          `Ce que vaudraient aujourd’hui 1 000 € investis ${onAsset(asset)} selon la date d’achat : valeur, rendement annuel et pire baisse, sur les vrais cours en euros.`,
+          `1 000 € investis ${onAsset(asset)} : leur valeur aujourd’hui selon la date d’achat, le rendement annuel et la pire baisse, en euros.`,
+        )}
         jsonLd={[
           crumbsJsonLd(crumbs),
           toolJsonLd({ name: `Simulateur d’investissement unique ${onAsset(asset)}`, description: `Calcule ce que vaudrait aujourd’hui une somme investie en une fois ${onAsset(asset)}, à partir des cours mensuels en euros.`, path: `/simulateurs/si-j-avais-investi/${asset.slug}` }),

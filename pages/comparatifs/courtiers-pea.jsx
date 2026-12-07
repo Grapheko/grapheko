@@ -44,7 +44,7 @@ export default function CourtiersPea() {
     <>
       <Seo
         title="Courtiers PEA 2026 : comparatif des frais de courtage"
-        description="Bourse Direct, BoursoBank, Fortuneo, Trade Republic : combien coûte un achat sur PEA selon le montant, avec un calculateur du coût annuel. Tarifs officiels vérifiés."
+        description="Bourse Direct, BoursoBank, Fortuneo, Trade Republic : combien coûte un achat sur PEA selon le montant, coût annuel calculé, tarifs officiels vérifiés."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ)].filter(Boolean)}
       />
       <PageIntro

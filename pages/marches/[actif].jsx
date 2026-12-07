@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useMarketQuotes, timeFr } from '../../lib/useMarketQuotes'
 import Link from 'next/link'
-import Seo, { fitTitle } from '../../components/layout/Seo'
+import Seo, { fitTitle, fitDesc } from '../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../components/ui/PageIntro'
 import LineChart from '../../components/ui/LineChart'
 import { ASSETS, getAsset, kindLabel, closeText, seriesUnit, ofAsset, onAsset, capName } from '../../lib/assets'
@@ -59,7 +59,10 @@ function MarketPage({ asset, history, stats, faq, drops }) {
       <Seo
         title={fitTitle(`${asset.name} : cours, performance et chutes historiques`, `${asset.name} : cours et plus fortes chutes`)}
         description={stats
-          ? `${asset.name} en euros : ses plus fortes chutes depuis ${stats.first.slice(0, 4)} (jusqu’à ${pct(stats.maxDrawdown, 0)}), le temps pour s’en remettre, l’écart à son sommet et sa performance sur 1, 5 et 10\u00A0ans.`
+          ? fitDesc(
+            `${asset.name} en euros : ses plus fortes chutes depuis ${stats.first.slice(0, 4)} (jusqu’à ${pct(stats.maxDrawdown, 0)}), le temps pour s’en remettre, l’écart à son sommet et sa performance sur 1, 5 et 10\u00A0ans.`,
+            `${asset.name} en euros : plus fortes chutes depuis ${stats.first.slice(0, 4)} (jusqu’à ${pct(stats.maxDrawdown, 0)}), temps de rattrapage, écart au sommet, performance sur 1, 5 et 10\u00A0ans.`,
+          )
           : `${asset.name} en euros : performance sur 1, 5 et 10\u00A0ans, plus fortes chutes et graphique des clôtures mensuelles.`}
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(faq)].filter(Boolean)}
       />

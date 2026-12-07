@@ -13,7 +13,7 @@ export default function Simulateurs() {
     <>
       <Seo
         title="Simulateurs d’investissement"
-        description="DCA rétroactif et investissement unique sur vrais historiques, intérêts composés, coût des frais, rendement réel, économie d’impôt PER, flat tax ou barème, test LEP : des simulateurs gratuits pour comprendre avant d’investir."
+        description="Simulateurs gratuits : DCA et investissement unique sur vrais historiques, intérêts composés, frais, rendement réel, PER, flat tax ou barème, LEP."
       />
       <PageIntro
         crumbs={[{ label: 'Simulateurs' }]}

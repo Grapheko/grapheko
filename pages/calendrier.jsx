@@ -42,7 +42,7 @@ export default function Calendrier({ events, builtOn }) {
     <>
       <Seo
         title="Calendrier fiscal 2026-2027 : BCE, Fed, impôts, Livret A"
-        description="Toutes les grandes dates de l’épargnant : décisions de la BCE et de la Fed, révision du Livret A, déclaration de revenus, jours de fermeture de la Bourse. À ajouter à ton agenda en un clic."
+        description="Les dates clés de l’épargnant : décisions BCE et Fed, révision du Livret A, déclaration de revenus, fermetures de la Bourse. À ajouter à ton agenda."
         jsonLd={[crumbsJsonLd(crumbs)]}
       />
       <PageIntro

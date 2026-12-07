@@ -47,7 +47,7 @@ export default function BanquesEnLigne() {
     <>
       <Seo
         title="Banques en ligne et néobanques 2026 : le comparatif"
-        description="BoursoBank, Fortuneo, Hello bank!, Monabanq, N26, Revolut, Nickel, Trade Republic : frais, conditions, étranger, découvert. Grilles officielles vérifiées, filtres par besoin."
+        description="BoursoBank, Fortuneo, Hello bank!, Monabanq, N26, Revolut, Nickel, Trade Republic : frais, conditions, étranger et découvert comparés."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ)].filter(Boolean)}
       />
       <PageIntro

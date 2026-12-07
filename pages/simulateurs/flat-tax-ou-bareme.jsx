@@ -110,7 +110,7 @@ export default function FlatTaxOuBareme({ aiEnabled }) {
     <>
       <Seo
         title="Simulateur flat tax ou barème 2026 : dividendes, plus-values"
-        description="PFU à 31,4 % ou option pour le barème progressif ? Compare l’impôt sur tes dividendes, intérêts et plus-values selon ton revenu et ta situation familiale, avec l’abattement de 40 % et la CSG déductible."
+        description="Flat tax à 31,4 % ou barème progressif ? Compare l’impôt sur tes dividendes, intérêts et plus-values selon ton revenu, abattement de 40 % inclus."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ), toolJsonLd({ name: 'Simulateur flat tax ou barème', description: 'Compare l’impôt sur les dividendes, intérêts et plus-values au PFU de 31,4 % et avec l’option pour le barème progressif.', path: '/simulateurs/flat-tax-ou-bareme' })]}
       />
       <PageIntro

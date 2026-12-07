@@ -5,6 +5,9 @@ const SITE = 'https://grapheko.fr'
 // Au-delà d'environ 60 caractères, Google coupe le titre dans ses résultats
 export const TITLE_MAX = 60
 const SUFFIX = ' | Grapheko'
+// Au-delà d'environ 160 caractères, la description est coupée
+export const DESC_MAX = 160
+export const fitDesc = (...candidates) => candidates.find((d) => d.length <= DESC_MAX) || candidates[candidates.length - 1]
 // Premier titre candidat qui tient dans la limite (le dernier sinon)
 export const fitTitle = (...candidates) => candidates.find((t) => t.length <= TITLE_MAX) || candidates[candidates.length - 1]
 
@@ -15,7 +18,10 @@ export default function Seo({ title, description, jsonLd, noindex = false, image
   // Le suffixe de marque n'est ajouté que s'il tient : Google affiche déjà le nom du site
   const fullTitle = !title ? 'Grapheko · Comprendre l’argent par les données'
     : title.length + SUFFIX.length <= TITLE_MAX ? title + SUFFIX : title
-  if (process.env.NODE_ENV !== 'production' && title && title.length > TITLE_MAX) console.warn(`[seo] titre de ${title.length} caractères : ${title}`)
+  if (process.env.NODE_ENV !== 'production') {
+    if (title && title.length > TITLE_MAX) console.warn(`[seo] titre de ${title.length} caractères : ${title}`)
+    if (description && (description.length > DESC_MAX || description.length < 70)) console.warn(`[seo] description de ${description.length} caractères : ${description}`)
+  }
   const url = SITE + (path === '/' ? '' : path)
   return (
     <Head>

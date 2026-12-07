@@ -55,7 +55,7 @@ export default function PlateformesCrypto() {
     <>
       <Seo
         title="Plateformes crypto agréées MiCA 2026 : comparatif des frais"
-        description="Bitvavo, Bitpanda, Kraken, Revolut, Coinhouse, Coinbase : agrément MiCA vérifié sur la liste de l’AMF, frais d’achat simple et en carnet d’ordres, achats programmés, retrait vers ton wallet."
+        description="Bitvavo, Bitpanda, Kraken, Revolut, Coinhouse, Coinbase : agrément MiCA vérifié auprès de l’AMF, frais d’achat, achats programmés et retraits."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ)].filter(Boolean)}
       />
       <PageIntro
