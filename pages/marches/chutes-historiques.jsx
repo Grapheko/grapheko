@@ -202,7 +202,7 @@ export default function ChutesHistoriques({ rows, lastMonth, firstMonth, missing
       <Seo title={TITLE} description={description} jsonLd={[crumbsJsonLd(crumbs), dataset, faqJsonLd(faq)].filter(Boolean)} />
       <PageIntro
         crumbs={crumbs}
-        kicker="Étude : chutes historiques des marchés et temps de rattrapage"
+        kicker="Étude sur les chutes historiques des marchés et le temps de rattrapage"
         title="Combien de temps pour se remettre d’une chute ?"
         lede={`Les plus fortes baisses de ${rows.length} actifs, le temps qu’il a fallu pour retrouver le sommet, et ce que donne une détention de 1, 5 ou 10 ans. En euros, sur les vrais cours.`}
         wide
