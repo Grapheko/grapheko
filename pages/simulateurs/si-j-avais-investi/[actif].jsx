@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import Seo from '../../../components/layout/Seo'
+import Seo, { fitTitle } from '../../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../../components/ui/PageIntro'
 import { toolJsonLd } from '../../../lib/jsonld'
 import LineChart from '../../../components/ui/LineChart'
@@ -61,7 +61,7 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
   return (
     <>
       <Seo
-        title={`Et si tu avais investi 1 000 € ${onAsset(asset)} ?`}
+        title={fitTitle(`Et si tu avais investi 1 000 € ${onAsset(asset)} ?`, `1 000 € investis ${onAsset(asset)} : simulateur`)}
         description={`Ce que vaudrait aujourd’hui un investissement unique ${onAsset(asset)}, selon la date d’achat : valeur, rendement annuel et pire baisse, calculés sur les vrais cours en euros.`}
         jsonLd={[
           crumbsJsonLd(crumbs),

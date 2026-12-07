@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Seo from '../../components/layout/Seo'
+import Seo, { fitTitle } from '../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../components/ui/PageIntro'
 import NewsletterForm from '../../components/ui/NewsletterForm'
 import { TERMS, getTerm, CATEGORIES } from '../../lib/content/glossary'
@@ -50,7 +50,7 @@ export default function Terme({ term, related, articles, versus }) {
   return (
     <>
       <Seo
-        title={`${term.term} : définition simple`}
+        title={fitTitle(`${term.term} : définition simple`, `${term.term} : définition`)}
         description={term.short}
         jsonLd={[
           crumbsJsonLd(crumbs),

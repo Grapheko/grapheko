@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import Seo from '../../../components/layout/Seo'
+import Seo, { fitTitle } from '../../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../../components/ui/PageIntro'
 import { toolJsonLd } from '../../../lib/jsonld'
 import LineChart from '../../../components/ui/LineChart'
@@ -64,7 +64,7 @@ function DcaPage({ asset, initialHistory, faq }) {
   return (
     <>
       <Seo
-        title={`Simulateur DCA ${asset.name} : et si tu avais investi chaque mois ?`}
+        title={fitTitle(`Simulateur DCA ${asset.name} : et si tu avais investi chaque mois ?`, `Simulateur DCA ${asset.name} : investir chaque mois`)}
         description={`Calcule ce qu’aurait rapporté un investissement régulier ${onAsset(asset)}, mois par mois, à partir des vrais cours historiques en euros.`}
         jsonLd={[crumbsJsonLd(crumbs), toolJsonLd({ name: `Simulateur DCA ${asset.name}`, description: `Rejoue un investissement régulier ${onAsset(asset)} à partir des vrais cours mensuels en euros.`, path: `/simulateurs/dca/${asset.slug}` }), faqJsonLd(faq)].filter(Boolean)}
       />

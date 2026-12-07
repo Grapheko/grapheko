@@ -48,7 +48,7 @@ export default function AssuranceVie() {
   return (
     <>
       <Seo
-        title="Assurance-vie en ligne 2026 : comparatif des frais et fonds en euros"
+        title="Comparatif assurance-vie en ligne 2026 : frais, fonds euros"
         description="Linxea Spirit 2, Lucya Cardif, Placement-direct Vie, BoursoVie, Fortuneo Vie : frais, rendement 2025 des fonds en euros, conditions et calculateur du coût des frais. Sources officielles."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ)].filter(Boolean)}
       />

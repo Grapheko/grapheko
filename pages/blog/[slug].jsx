@@ -28,7 +28,7 @@ export default function Article({ article, related, terms }) {
   return (
     <div ref={ref}>
       <Seo
-        title={article.title}
+        title={article.seoTitle || article.title}
         description={article.description}
         jsonLd={[
           crumbsJsonLd(crumbs),

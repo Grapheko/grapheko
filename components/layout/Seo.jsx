@@ -2,12 +2,20 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 
 const SITE = 'https://grapheko.fr'
+// Au-delà d'environ 60 caractères, Google coupe le titre dans ses résultats
+export const TITLE_MAX = 60
+const SUFFIX = ' | Grapheko'
+// Premier titre candidat qui tient dans la limite (le dernier sinon)
+export const fitTitle = (...candidates) => candidates.find((t) => t.length <= TITLE_MAX) || candidates[candidates.length - 1]
 
 export default function Seo({ title, description, jsonLd, noindex = false, image }) {
   const { asPath } = useRouter()
   // À la génération statique, l'accueil a pour chemin « /index » : on le ramène à « / »
   const path = asPath.split('?')[0].split('#')[0].replace(/\/index$/, '') || '/'
-  const fullTitle = title ? `${title} | Grapheko` : 'Grapheko · Comprendre l’argent par les données'
+  // Le suffixe de marque n'est ajouté que s'il tient : Google affiche déjà le nom du site
+  const fullTitle = !title ? 'Grapheko · Comprendre l’argent par les données'
+    : title.length + SUFFIX.length <= TITLE_MAX ? title + SUFFIX : title
+  if (process.env.NODE_ENV !== 'production' && title && title.length > TITLE_MAX) console.warn(`[seo] titre de ${title.length} caractères : ${title}`)
   const url = SITE + (path === '/' ? '' : path)
   return (
     <Head>

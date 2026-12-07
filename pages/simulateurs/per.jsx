@@ -113,7 +113,7 @@ export default function Per({ aiEnabled }) {
   return (
     <>
       <Seo
-        title="Simulateur PER 2026 : combien d’impôt économiser avant le 31 décembre ?"
+        title="Simulateur PER 2026 : combien d’impôt économiser ?"
         description="Calcule l’économie d’impôt d’un versement sur un plan d’épargne retraite selon ton salaire, ta situation familiale et ton plafond. Barème officiel, quotient familial et décote inclus."
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(FAQ), toolJsonLd({ name: 'Simulateur d’économie d’impôt PER', description: 'Calcule l’impôt économisé par un versement sur un plan d’épargne retraite selon ton revenu, ta situation familiale et ton plafond.', path: '/simulateurs/per' })]}
       />
