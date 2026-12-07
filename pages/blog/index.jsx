@@ -15,7 +15,7 @@ export default function Blog({ articles }) {
   return (
     <>
       <Seo title="Articles : Bourse, crypto et épargne expliquées" description="Guides et analyses pour comprendre la Bourse, la crypto et l’épargne, avec des chiffres sourcés et à jour." />
-      <PageIntro crumbs={[{ label: 'Articles' }]} title="Lire avant d’investir." lede="Des guides pour poser les bases, et des analyses pour aller plus loin. Chaque article indique sa date de mise à jour." />
+      <PageIntro crumbs={[{ label: 'Articles' }]} kicker="Blog finance : Bourse, crypto et épargne" title="Lire avant d’investir." lede="Des guides pour poser les bases, et des analyses pour aller plus loin. Chaque article indique sa date de mise à jour." />
       <div className="wrap" style={{ paddingBottom: 'var(--section)' }}>
         <div className="segmented" role="group" aria-label="Filtrer les articles" style={{ marginBottom: 32 }}>
           {[['tout', 'Tous'], ...Object.entries(CAT_LABEL)].map(([k, label]) => (

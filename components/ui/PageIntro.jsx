@@ -2,8 +2,10 @@ import Link from 'next/link'
 import { fr } from '../../lib/format'
 import s from './PageIntro.module.css'
 
-// En-tête des pages intérieures : fil d'Ariane, titre, chapeau
-export default function PageIntro({ crumbs = [], title, lede, children, wide = false }) {
+// En-tête des pages intérieures : fil d'Ariane, titre, chapeau.
+// kicker (au-dessus) et sub (en dessous) font partie du H1 : ils portent la requête
+// que l'on vise (« Simulateur PER 2026 », « définition simple »), le titre garde le ton.
+export default function PageIntro({ crumbs = [], title, lede, children, wide = false, kicker, sub }) {
   return (
     <header className={`wrap ${s.intro} ${wide ? s.wide : ''}`}>
       {crumbs.length > 0 && (
@@ -18,7 +20,15 @@ export default function PageIntro({ crumbs = [], title, lede, children, wide = f
           </ol>
         </nav>
       )}
-      <h1 className={s.title} data-reveal-lines>{fr(title)}</h1>
+      {kicker || sub ? (
+        <h1 className={s.title}>
+          {kicker && <><span className={s.kicker}>{fr(kicker)}</span><span className="sr-only"> : </span></>}
+          <span className={s.main} data-reveal-lines>{fr(title)}</span>
+          {sub && <><span className="sr-only"> : </span><span className={s.sub}>{fr(sub)}</span></>}
+        </h1>
+      ) : (
+        <h1 className={s.title} data-reveal-lines>{fr(title)}</h1>
+      )}
       {lede && <p className={s.lede}>{fr(lede)}</p>}
       {children}
     </header>

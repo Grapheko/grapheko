@@ -17,6 +17,7 @@ export default function QuizHub() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Quiz finance, Bourse et crypto"
         title="Trois quiz pour savoir où tu en es."
         lede="Un quiz de profil pour savoir par où commencer, deux quiz de connaissances pour vérifier tes bases. Deux à trois minutes chacun, aucune donnée enregistrée."
         wide

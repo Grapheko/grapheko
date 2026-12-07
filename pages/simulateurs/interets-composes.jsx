@@ -29,6 +29,7 @@ export default function InteretsComposes() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateur d’intérêts composés gratuit"
         title="Combien vaudra ton épargne dans 20 ans ?"
         lede="Les gains produisent eux-mêmes des gains. Règle les curseurs pour voir quelle part du capital final vient de tes versements, et quelle part vient du temps."
         wide
@@ -36,7 +37,7 @@ export default function InteretsComposes() {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Tes hypothèses</h2>
+            <p className={s.formTitle}>Tes hypothèses</p>
             <RangeField label="Capital de départ" value={st.capital} onChange={set('capital')} min={0} max={100000} step={500} suffix="€" />
             <RangeField label="Versement mensuel" value={st.mensuel} onChange={set('mensuel')} min={0} max={3000} step={10} suffix="€" />
             <RangeField label="Rendement annuel" value={st.taux} onChange={set('taux')} min={0} max={12} step={0.1} suffix="%" hint="Hypothèse constante. Les marchés réels varient fortement d’une année à l’autre." />

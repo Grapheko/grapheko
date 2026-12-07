@@ -43,6 +43,7 @@ export default function Glossaire({ terms }) {
       />
       <PageIntro
         crumbs={[{ label: 'Glossaire' }]}
+        kicker="Glossaire de la finance, de la Bourse et de la crypto"
         title="Les mots de l’argent, sans le jargon."
         lede="Chaque définition tient en une phrase, puis va un peu plus loin. Les chiffres réglementaires sont à jour au 1er novembre 2026."
         wide

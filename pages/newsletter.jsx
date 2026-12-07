@@ -12,6 +12,7 @@ export default function Newsletter() {
       <Seo title="Newsletter" description="Chaque dimanche, un graphique expliqué : ce qu’il montre, ce qu’il ne montre pas. Cinq minutes, sans conseil déguisé." />
       <PageIntro
         crumbs={[{ label: 'Newsletter' }]}
+        kicker="Newsletter finance gratuite"
         title="Une courbe expliquée, chaque dimanche."
         lede="Un graphique sur la Bourse, la crypto ou l’épargne, ce qu’il montre et ce qu’il ne montre pas. Cinq minutes de lecture, sans conseil déguisé ni promotion."
         wide

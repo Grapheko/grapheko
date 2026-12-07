@@ -18,6 +18,7 @@ export default function ComparerIndex({ items }) {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Comparer les placements : PEA ou CTO, Livret A ou LEP, assurance-vie ou PER"
         title="Deux notions face à face."
         lede="Un tableau pour voir les différences d’un coup d’œil, puis les situations où l’une convient mieux que l’autre."
       />

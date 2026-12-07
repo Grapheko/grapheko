@@ -13,6 +13,7 @@ export default function Marches({ rows }) {
       />
       <PageIntro
         crumbs={[{ label: 'Marchés' }]}
+        kicker="Cours, performances et chutes des marchés en euros"
         title="Situer un actif en trois chiffres."
         lede="Sa performance sur un an, sur cinq ans, et la pire baisse qu’il a connue. Le troisième chiffre est souvent le plus utile : c’est ce qu’il faut être prêt à traverser."
         wide

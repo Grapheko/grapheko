@@ -115,6 +115,7 @@ export default function FlatTaxOuBareme({ aiEnabled }) {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateur flat tax ou barème progressif 2026"
         title="Flat tax ou barème : lequel te fait payer le moins ?"
         lede="Dividendes, intérêts et plus-values sont taxés à 31,4 % par défaut. Tu peux choisir le barème de l’impôt sur le revenu à la place. Selon ta tranche, l’écart peut aller dans un sens ou dans l’autre."
         wide
@@ -126,11 +127,11 @@ export default function FlatTaxOuBareme({ aiEnabled }) {
         </p>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton foyer</h2>
+            <p className={s.formTitle}>Ton foyer</p>
             <FoyerFields st={st} set={set} foyer={foyer} />
             <RevenuFields st={st} set={set} foyer={foyer} label="Tes revenus, hors placements" />
             <hr className="rule" />
-            <h2>Tes revenus de placements</h2>
+            <p className={s.formTitle}>Tes revenus de placements</p>
             <RangeField label="Dividendes" value={st.dividendes} onChange={set('dividendes')} min={0} max={100000} step={100} suffix="€" hint="Montant brut, sur un compte-titres." />
             <RangeField label="Intérêts" value={st.interets} onChange={set('interets')} min={0} max={100000} step={100} suffix="€" hint="Compte à terme, livret bancaire fiscalisé, obligations…" />
             <RangeField label="Plus-values sur titres" value={st.plusValues} onChange={set('plusValues')} min={0} max={100000} step={100} suffix="€" hint="Après imputation des moins-values. Actions, ETF, fonds sur un compte-titres." />

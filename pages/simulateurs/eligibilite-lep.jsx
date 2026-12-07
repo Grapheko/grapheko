@@ -109,6 +109,7 @@ export default function EligibiliteLep() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Test d’éligibilité au LEP 2026"
         title="Peux-tu ouvrir un LEP ?"
         lede={`Le livret d’épargne populaire rapporte ${rate(LEP_RATE)} par an, sans impôt, contre ${rate(LIVRET_A_RATE)} pour le Livret A. Il est réservé aux foyers sous un plafond de revenus : vérifie où tu te situes.`}
         wide
@@ -116,7 +117,7 @@ export default function EligibiliteLep() {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du test">
-            <h2>Ta situation</h2>
+            <p className={s.formTitle}>Ta situation</p>
             <div className="field">
               <span className="label" id="zone-label">Ton domicile fiscal</span>
               <div className="segmented" role="group" aria-labelledby="zone-label">
@@ -130,7 +131,7 @@ export default function EligibiliteLep() {
               <span>Je suis rattaché(e) au foyer fiscal de mes parents</span>
             </label>
             <hr className="rule" />
-            <h2>Tes revenus</h2>
+            <p className={s.formTitle}>Tes revenus</p>
             <div className="field">
               <span className="label" id="source-label">Comment veux-tu répondre ?</span>
               <div className="segmented" role="group" aria-labelledby="source-label">

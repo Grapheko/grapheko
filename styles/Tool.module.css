@@ -1,6 +1,8 @@
 .layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
 .controls { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: 24px; }
-.controls h2 { font-size: var(--fs-lg); letter-spacing: -0.015em; }
+.controls h2, .formTitle { font-size: var(--fs-lg); letter-spacing: -0.015em; }
+/* Étiquette d'un bloc de formulaire : style de titre, sans en être un pour le plan de la page */
+.formTitle { font-family: var(--display); font-weight: 700; line-height: 1.02; text-wrap: balance; }
 .results { display: grid; gap: clamp(20px, 3vw, 32px); min-width: 0; }
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .kpi { background: var(--panel); border-radius: 20px; padding: 18px 20px; min-width: 0; }

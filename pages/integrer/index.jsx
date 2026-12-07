@@ -66,6 +66,7 @@ export default function Integrer() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateurs financiers gratuits à intégrer"
         title="Ajoute un simulateur à ton site, gratuitement."
         lede="Tu écris sur l’épargne ou l’investissement ? Intègre un simulateur Grapheko à ton article : copie le code, colle-le dans ta page. Aucun compte, aucune publicité, aucun cookie."
         wide

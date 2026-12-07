@@ -31,6 +31,7 @@ export default function Frais() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateur des frais de gestion d’un placement"
         title="Combien te coûtent vraiment les frais ?"
         lede="Un ou deux pourcents par an semblent peu. Mais les frais se composent comme les gains : sur une longue durée, l’écart devient considérable."
         wide
@@ -38,7 +39,7 @@ export default function Frais() {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton placement</h2>
+            <p className={s.formTitle}>Ton placement</p>
             <RangeField label="Capital de départ" value={st.capital} onChange={set('capital')} min={0} max={100000} step={500} suffix="€" />
             <RangeField label="Versement mensuel" value={st.mensuel} onChange={set('mensuel')} min={0} max={3000} step={10} suffix="€" />
             <RangeField label="Rendement annuel avant frais" value={st.taux} onChange={set('taux')} min={0} max={12} step={0.1} suffix="%" />

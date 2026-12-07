@@ -17,6 +17,7 @@ export default function Simulateurs() {
       />
       <PageIntro
         crumbs={[{ label: 'Simulateurs' }]}
+        kicker="Simulateurs financiers gratuits"
         title="Des calculs pour comprendre, pas pour promettre."
         lede="Chaque simulateur répond à une question précise et explique sa méthode. Les calculs sur le passé utilisent de vrais cours de marché, convertis en euros."
         wide

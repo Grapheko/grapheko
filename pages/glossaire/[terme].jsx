@@ -64,7 +64,7 @@ export default function Terme({ term, related, articles, versus }) {
           },
         ]}
       />
-      <PageIntro crumbs={crumbs} title={term.term} wide>
+      <PageIntro crumbs={crumbs} title={term.term} sub="définition simple" wide>
         <p className={s.cat}>{CATEGORIES[term.cat]}</p>
       </PageIntro>
       <div className="wrap" style={{ paddingBottom: 'var(--section)' }}>

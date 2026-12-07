@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Seo from '../../components/layout/Seo'
 import PageIntro, { crumbsJsonLd } from '../../components/ui/PageIntro'
 import LineChart from '../../components/ui/LineChart'
-import { ASSETS, getAsset, kindLabel, closeText, seriesUnit } from '../../lib/assets'
+import { ASSETS, getAsset, kindLabel, closeText, seriesUnit, ofAsset, onAsset, capName } from '../../lib/assets'
 import { getMonthlyHistory, historyStats } from '../../lib/history'
 import { drawdownEpisodes } from '../../lib/drawdown'
 import { REVALIDATE } from '../../lib/marketData'
@@ -40,9 +40,9 @@ function LiveQuote({ slug }) {
 }
 
 // Titre du graphique : un indice en dollars est affiché converti en euros, sans unité parlante
-const chartTitle = (asset) => (!asset.index
-  ? 'Clôtures mensuelles en euros'
-  : asset.currency === 'EUR' ? 'Clôtures mensuelles, en points' : 'Clôtures mensuelles, converties en euros')
+const chartTitle = (asset) => `Cours ${ofAsset(asset)} ${!asset.index
+  ? 'en euros'
+  : asset.currency === 'EUR' ? 'en points' : 'converti en euros'}, clôtures mensuelles`
 
 function MarketPage({ asset, history, stats, faq, drops }) {
   const [range, setRange] = useState('60')
@@ -63,7 +63,7 @@ function MarketPage({ asset, history, stats, faq, drops }) {
           : `${asset.name} en euros : performance sur 1, 5 et 10\u00A0ans, plus fortes chutes et graphique des clôtures mensuelles.`}
         jsonLd={[crumbsJsonLd(crumbs), faqJsonLd(faq)].filter(Boolean)}
       />
-      <PageIntro crumbs={crumbs} title={asset.name} lede={asset.intro}>
+      <PageIntro crumbs={crumbs} title={capName(asset)} sub="cours, performance et plus fortes chutes" lede={asset.intro}>
         <p className={m.kind}>{kindLabel(asset)}</p>
         <LiveQuote slug={asset.slug} />
       </PageIntro>
@@ -71,7 +71,7 @@ function MarketPage({ asset, history, stats, faq, drops }) {
       <div className={`wrap ${s.more}`}>
         {!stats && (
           <div className={s.error} role="alert">
-            <h2>L’historique de {asset.name} n’a pas pu être chargé</h2>
+            <h2>L’historique {ofAsset(asset)} n’a pas pu être chargé</h2>
             <p className="muted">La source de données ne répond pas pour le moment. Réessaie dans quelques minutes.</p>
           </div>
         )}
@@ -103,7 +103,7 @@ function MarketPage({ asset, history, stats, faq, drops }) {
                 series={[{ key: 'close', label: asset.name, color: 'var(--outremer)', values: visible.map((p) => p.close), area: true }]}
                 formatX={(mm) => monthLabel(mm)}
                 formatY={(v) => `${priceFmt(v)}${seriesUnit(asset) ? `\u00A0${seriesUnit(asset)}` : ''}`}
-                ariaLabel={`Cours mensuel de ${asset.name} en euros`}
+                ariaLabel={`Cours mensuel ${ofAsset(asset)} en euros`}
               />
             </div>
             <p className={s.method} style={{ marginTop: 16 }}>
@@ -114,13 +114,13 @@ function MarketPage({ asset, history, stats, faq, drops }) {
 
         {drops?.episodes?.length > 0 && (
           <section className={m.drops} aria-labelledby="chutes">
-            <h2 id="chutes" className={m.dropsTitle}>Les plus fortes chutes de {asset.name} depuis {stats.first.slice(0, 4)}</h2>
+            <h2 id="chutes" className={m.dropsTitle}>Les plus fortes chutes {ofAsset(asset)} depuis {stats.first.slice(0, 4)}</h2>
             <p className={m.dropsNow}>
               {drops.fromPeak > -1
                 ? <>À fin {monthLabel(drops.lastMonth, true)}, {asset.name} est <strong>à son plus haut historique</strong> en clôture mensuelle.</>
                 : <>À fin {monthLabel(drops.lastMonth, true)}, {asset.name} est <strong className="down">{pct(-drops.fromPeak, 0, false)}</strong> sous son sommet de {monthLabel(drops.peak, true)}.</>}
             </p>
-            <div className={m.dropsScroll} tabIndex={0} role="region" aria-label={`Plus fortes chutes de ${asset.name}`}>
+            <div className={m.dropsScroll} tabIndex={0} role="region" aria-label={`Plus fortes chutes ${ofAsset(asset)}`}>
               <table className={m.dropsTable}>
                 <thead>
                   <tr><th scope="col">Sommet</th><th scope="col">Creux</th><th scope="col">Chute</th><th scope="col">Retour au sommet</th></tr>
@@ -146,14 +146,14 @@ function MarketPage({ asset, history, stats, faq, drops }) {
 
         <div className={m.split}>
           <section className="prose" aria-labelledby="points">
-            <h2 id="points">À savoir avant d’y penser</h2>
+            <h2 id="points">{capName(asset)} : à savoir avant d’investir</h2>
             <ul>{asset.points.map((p) => <li key={p}>{p}</li>)}</ul>
           </section>
           <aside className={m.cta}>
-            <h2>Et si tu avais investi chaque mois ?</h2>
-            <p>Rejoue un investissement régulier sur {asset.name}, avec ton montant et ta date de départ.</p>
+            <h2>Simuler un investissement mensuel</h2>
+            <p>Rejoue un investissement régulier {onAsset(asset)}, avec ton montant et ta date de départ.</p>
             <Link href={`/simulateurs/dca/${asset.slug}`} className="btn btn--plein" onClick={() => trackClick('simulateur_dca', 'fiche_actif', asset.slug)}>
-              Simuler un DCA sur {asset.name}
+              Simuler un DCA {onAsset(asset)}
             </Link>
             <Link href={`/simulateurs/si-j-avais-investi/${asset.slug}`} className="btn" onClick={() => trackClick('simulateur_unique', 'fiche_actif', asset.slug)}>
               Et 1 000 € en une fois ?
@@ -161,9 +161,9 @@ function MarketPage({ asset, history, stats, faq, drops }) {
           </aside>
         </div>
 
-        <Faq items={faq} title={`${asset.name} : questions fréquentes`} />
+        <Faq items={faq} title={`${capName(asset)} : questions fréquentes`} />
 
-        <h2 className={m.subTitle}>Les notions liées</h2>
+        <h2 className={m.subTitle}>Notions liées</h2>
         <div className={s.chips}>
           {asset.related.map((slug) => {
             const t = getTerm(slug)
@@ -171,7 +171,7 @@ function MarketPage({ asset, history, stats, faq, drops }) {
           })}
         </div>
 
-        <h2 className={m.subTitle}>Les autres marchés</h2>
+        <h2 className={m.subTitle}>Cours des autres marchés</h2>
         <div className={s.chips}>
           {others.map((a) => <Link key={a.slug} href={`/marches/${a.slug}`} className={s.chip}>{a.name}</Link>)}
         </div>

@@ -9,6 +9,7 @@ export default function About() {
       <Seo title="À propos" description="Grapheko est un média éducatif indépendant sur la Bourse, la crypto et l’épargne, construit sur des données vérifiables." />
       <PageIntro
         crumbs={[{ label: 'À propos' }]}
+        kicker="À propos de Grapheko"
         title="Apprendre à lire l’argent, données à l’appui."
         lede="Grapheko est un média éducatif indépendant. Son pari : on comprend mieux la finance en manipulant de vrais chiffres qu’en lisant des promesses."
         wide

@@ -27,3 +27,6 @@
   .side { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .dot { transform: none; } }
+
+/* Ligne de mots-clés au-dessus du slogan, intégrée au H1 */
+.kicker { display: block; font-size: var(--fs-md); line-height: 1.35; letter-spacing: -0.005em; font-weight: 600; font-variation-settings: normal; color: var(--fg-muted); margin-bottom: 18px; max-width: 34ch; }

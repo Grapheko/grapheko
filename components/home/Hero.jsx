@@ -62,8 +62,10 @@ export default function Hero({ curve, curveLabel }) {
     <section ref={ref} className={s.hero}>
       <div className={`wrap ${s.inner}`}>
         <h1 className={s.title} data-hero-title>
-          <span className={s.line} data-hero-line><span>Ton argent</span></span>
-          <span className={s.line} data-hero-line><span>a une courbe.</span></span>
+          <span className={s.kicker}>Bourse, crypto et épargne expliquées par les données</span>
+          <span className="sr-only"> : </span>
+          <span className={s.line} data-hero-line><span>Ton argent</span></span>{' '}
+          <span className={s.line} data-hero-line><span>a une courbe.</span></span>{' '}
           <span className={`${s.line} ${s.lineSoft}`} data-hero-line><span>Apprends à la lire.</span></span>
         </h1>
         <div className={s.side}>

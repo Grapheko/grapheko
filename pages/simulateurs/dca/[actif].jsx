@@ -7,7 +7,7 @@ import LineChart from '../../../components/ui/LineChart'
 import RangeField from '../../../components/ui/RangeField'
 import Counter from '../../../components/ui/Counter'
 import ShareButton from '../../../components/ui/ShareButton'
-import { ASSETS, getAsset, seriesValueText } from '../../../lib/assets'
+import { ASSETS, getAsset, seriesValueText, ofAsset, onAsset, capName } from '../../../lib/assets'
 import { getMonthlyHistory } from '../../../lib/history'
 import { REVALIDATE } from '../../../lib/marketData'
 import { dcaFaq, faqJsonLd } from '../../../lib/faq'
@@ -65,12 +65,13 @@ function DcaPage({ asset, initialHistory, faq }) {
     <>
       <Seo
         title={`Simulateur DCA ${asset.name} : et si tu avais investi chaque mois ?`}
-        description={`Calcule ce qu’aurait rapporté un investissement régulier sur ${asset.name}, mois par mois, à partir des vrais cours historiques en euros.`}
-        jsonLd={[crumbsJsonLd(crumbs), toolJsonLd({ name: `Simulateur DCA ${asset.name}`, description: `Rejoue un investissement régulier sur ${asset.name} à partir des vrais cours mensuels en euros.`, path: `/simulateurs/dca/${asset.slug}` }), faqJsonLd(faq)].filter(Boolean)}
+        description={`Calcule ce qu’aurait rapporté un investissement régulier ${onAsset(asset)}, mois par mois, à partir des vrais cours historiques en euros.`}
+        jsonLd={[crumbsJsonLd(crumbs), toolJsonLd({ name: `Simulateur DCA ${asset.name}`, description: `Rejoue un investissement régulier ${onAsset(asset)} à partir des vrais cours mensuels en euros.`, path: `/simulateurs/dca/${asset.slug}` }), faqJsonLd(faq)].filter(Boolean)}
       />
       <PageIntro
         crumbs={crumbs}
-        title={`Et si tu avais investi chaque mois sur ${asset.name} ?`}
+        kicker={`Simulateur DCA ${asset.name}`}
+        title={`Et si tu avais investi chaque mois ${onAsset(asset)} ?`}
         lede={`Choisis un montant et une date de départ : le simulateur rejoue chaque achat sur les vrais cours mensuels de ${asset.name}, convertis en euros.`}
         wide
       >
@@ -86,7 +87,7 @@ function DcaPage({ asset, initialHistory, faq }) {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton investissement</h2>
+            <p className={s.formTitle}>Ton investissement</p>
             <RangeField label="Montant à chaque achat" value={st.montant} onChange={set('montant')} min={10} max={2000} step={10} suffix="€" />
             <div className="field">
               <span id="lbl-start" style={{ fontSize: 'var(--fs-sm)', fontWeight: 600 }}>Premier achat</span>
@@ -111,11 +112,11 @@ function DcaPage({ asset, initialHistory, faq }) {
           </form>
 
           <div className={s.results} aria-live="polite">
-            {loading && <div className="panel"><p className="muted">Chargement de l’historique de {asset.name}…</p></div>}
+            {loading && <div className="panel"><p className="muted">Chargement de l’historique {ofAsset(asset)}…</p></div>}
 
             {!loading && !result && (
               <div className={s.error} role="alert">
-                <h2>L’historique de {asset.name} n’a pas pu être chargé</h2>
+                <h2>L’historique {ofAsset(asset)} n’a pas pu être chargé</h2>
                 <p className="muted">La source de données ne répond pas pour le moment. Recharge la page dans quelques minutes, ou essaie un autre actif.</p>
               </div>
             )}
@@ -155,7 +156,7 @@ function DcaPage({ asset, initialHistory, faq }) {
                     formatTooltip={(v) => eur(v)}
                     formatX={(m) => monthLabel(m)}
                     minZero
-                    ariaLabel={`Évolution d’un investissement de ${st.montant} € ${freqLabel} sur ${asset.name}`}
+                    ariaLabel={`Évolution d’un investissement de ${st.montant} € ${freqLabel} ${onAsset(asset)}`}
                   />
                 </div>
 
@@ -198,7 +199,7 @@ function DcaPage({ asset, initialHistory, faq }) {
         <section className="section" style={{ paddingBottom: 0 }} aria-labelledby="about-asset">
           <div className="grid-12">
             <div style={{ gridColumn: 'span 12' }} className="prose">
-              <h2 id="about-asset">{asset.name} en bref</h2>
+              <h2 id="about-asset">{capName(asset)} en bref</h2>
               <p>{asset.intro}</p>
               <ul>{asset.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
@@ -210,7 +211,7 @@ function DcaPage({ asset, initialHistory, faq }) {
               return t ? <Link key={slug} href={`/glossaire/${slug}`} className={s.chip}>{t.term}</Link> : null
             })}
           </div>
-          <Faq items={faq} title={`DCA sur ${asset.name} : questions fréquentes`} />
+          <Faq items={faq} title={`DCA ${onAsset(asset)} : questions fréquentes`} />
         </section>
       </div>
     </>

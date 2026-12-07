@@ -9,6 +9,7 @@ import s from '../components/calendrier/Calendrier.module.css'
 
 const FEED = 'grapheko.fr/calendrier.ics'
 const WEEKDAY = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', timeZone: 'UTC' })
+const capFirst = (x) => x.charAt(0).toUpperCase() + x.slice(1)
 const MONTH = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const HOUR = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
 const d = (iso) => new Date(`${iso}T12:00:00Z`)
@@ -46,7 +47,8 @@ export default function Calendrier({ events, builtOn }) {
       />
       <PageIntro
         crumbs={crumbs}
-        title="Le calendrier des dates qui comptent pour ton argent."
+        kicker="Calendrier fiscal et financier 2026-2027"
+        title="Les dates qui comptent pour ton argent."
         lede={`Décisions de taux, impôts, livrets, jours de Bourse : les échéances françaises, européennes et mondiales, à ajouter à ton agenda en un clic. Dates vérifiées le ${dateFr(CALENDAR_VERIFIED_AT)}.`}
         wide
       />
@@ -93,7 +95,7 @@ export default function Calendrier({ events, builtOn }) {
         {/* Liste par mois */}
         {months.map(([key, list]) => (
           <section key={key} className={s.month} aria-labelledby={`m-${key}`}>
-            <h2 id={`m-${key}`} className={s.monthTitle}>{MONTH.format(d(`${key}-01`))}</h2>
+            <h2 id={`m-${key}`} className={s.monthTitle}>{capFirst(MONTH.format(d(`${key}-01`)))}</h2>
             <ol className={s.list}>
               {list.map((e) => (
                 <li key={e.id} className={`${s.event} ${e.confirmed ? '' : s.tbc}`}>

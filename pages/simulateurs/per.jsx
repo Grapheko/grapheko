@@ -119,6 +119,7 @@ export default function Per({ aiEnabled }) {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateur d’économie d’impôt PER 2026"
         title="Combien d’impôt peux-tu économiser avec un PER ?"
         lede="Chaque euro versé sur un plan d’épargne retraite avant le 31 décembre est déduit de ton revenu imposable. Le calcul complet, avec le barème officiel, le quotient familial et la décote, et ce que tu repaieras à la sortie."
         wide
@@ -126,11 +127,11 @@ export default function Per({ aiEnabled }) {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton foyer</h2>
+            <p className={s.formTitle}>Ton foyer</p>
             <FoyerFields st={st} set={set} foyer={foyer} />
             <RevenuFields st={st} set={set} foyer={foyer} />
             <hr className="rule" />
-            <h2>Ton versement</h2>
+            <p className={s.formTitle}>Ton versement</p>
             <RangeField label="Versement sur le PER" value={st.versement} onChange={set('versement')} min={0} max={50000} step={100} suffix="€" />
             <div className="field">
               <span className="label" id="plaf-label">Plafond de déduction</span>

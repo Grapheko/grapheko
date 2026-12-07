@@ -29,6 +29,7 @@ export default function RendementReel() {
       />
       <PageIntro
         crumbs={crumbs}
+        kicker="Simulateur de rendement réel après inflation"
         title="Ton livret te fait-il perdre de l’argent ?"
         lede="Un solde qui augmente ne veut pas dire que tu t’enrichis. Ce qui compte, c’est ce que ton épargne permet d’acheter, une fois l’inflation déduite."
         wide
@@ -36,7 +37,7 @@ export default function RendementReel() {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton épargne</h2>
+            <p className={s.formTitle}>Ton épargne</p>
             <RangeField label="Montant placé" value={st.capital} onChange={set('capital')} min={100} max={100000} step={100} suffix="€" />
             <RangeField label="Taux du placement" value={st.taux} onChange={set('taux')} min={0} max={10} step={0.05} suffix="%" hint={`Le Livret A rapporte ${num(LIVRET_A, 1)} % depuis le 1er août 2026.`} />
             <RangeField label="Inflation annuelle" value={st.inflation} onChange={set('inflation')} min={0} max={10} step={0.1} suffix="%" hint="Hypothèse moyenne sur la durée. L’objectif de la BCE est de 2 %." />

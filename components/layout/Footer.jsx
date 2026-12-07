@@ -46,7 +46,7 @@ export default function Footer() {
         <div className={s.cols}>
           {COLS.map((c) => (
             <div key={c.title}>
-              <h2 className={s.colTitle}>{c.title}</h2>
+              <p className={s.colTitle}>{c.title}</p>
               <ul>
                 {c.links.map((l) => (
                   <li key={l.href}><Link href={l.href} className={s.link}>{l.label}</Link></li>

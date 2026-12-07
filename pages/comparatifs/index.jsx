@@ -39,6 +39,7 @@ export default function Comparatifs() {
       />
       <PageIntro
         crumbs={[{ label: 'Comparatifs' }]}
+        kicker="Comparatifs : courtiers PEA, banques en ligne, assurances-vie, plateformes crypto"
         title="Comparer sur des critères, pas sur des promesses."
         lede="Chaque comparatif publie ses critères, ses sources et la date de vérification des tarifs. Courtiers PEA et banques en ligne sont déjà disponibles."
         wide

@@ -62,7 +62,7 @@ export default function BanquesEnLigne() {
           <aside key={b.id} className={`theme-encre ${s.featured}`} aria-label={`Offre de parrainage ${b.name}`}>
             <div>
               <p className={s.featLabel}>Offre de parrainage Grapheko</p>
-              <h2 className={s.featTitle}>{b.referral.headline}</h2>
+              <p className={s.featTitle}>{b.referral.headline}</p>
               {b.referral.terms && <p className={s.featTerms}>{b.referral.terms}</p>}
             </div>
             <div className={s.featActions}>

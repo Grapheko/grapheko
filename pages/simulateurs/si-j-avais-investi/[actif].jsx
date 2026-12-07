@@ -8,7 +8,7 @@ import RangeField from '../../../components/ui/RangeField'
 import Counter from '../../../components/ui/Counter'
 import ShareButton from '../../../components/ui/ShareButton'
 import Faq from '../../../components/ui/Faq'
-import { ASSETS, getAsset, seriesValueText } from '../../../lib/assets'
+import { ASSETS, getAsset, seriesValueText, ofAsset, onAsset, capName } from '../../../lib/assets'
 import { getMonthlyHistory } from '../../../lib/history'
 import { REVALIDATE } from '../../../lib/marketData'
 import { lumpTable, lumpFaq, faqJsonLd } from '../../../lib/faq'
@@ -54,24 +54,25 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
     [points, startKey, st.montant, st.frais]
   )
 
-  const crumbs = [{ href: '/simulateurs', label: 'Simulateurs' }, { label: `1 000 € sur ${asset.name}` }]
+  const crumbs = [{ href: '/simulateurs', label: 'Simulateurs' }, { label: `1 000 € ${onAsset(asset)}` }]
   const years = []
   for (let y = firstYear; y <= lastYear; y++) years.push(y)
 
   return (
     <>
       <Seo
-        title={`Et si tu avais investi 1 000 € sur ${asset.name} ?`}
-        description={`Ce que vaudrait aujourd’hui un investissement unique sur ${asset.name}, selon la date d’achat : valeur, rendement annuel et pire baisse, calculés sur les vrais cours en euros.`}
+        title={`Et si tu avais investi 1 000 € ${onAsset(asset)} ?`}
+        description={`Ce que vaudrait aujourd’hui un investissement unique ${onAsset(asset)}, selon la date d’achat : valeur, rendement annuel et pire baisse, calculés sur les vrais cours en euros.`}
         jsonLd={[
           crumbsJsonLd(crumbs),
-          toolJsonLd({ name: `Simulateur d’investissement unique sur ${asset.name}`, description: `Calcule ce que vaudrait aujourd’hui une somme investie en une fois sur ${asset.name}, à partir des cours mensuels en euros.`, path: `/simulateurs/si-j-avais-investi/${asset.slug}` }),
+          toolJsonLd({ name: `Simulateur d’investissement unique ${onAsset(asset)}`, description: `Calcule ce que vaudrait aujourd’hui une somme investie en une fois ${onAsset(asset)}, à partir des cours mensuels en euros.`, path: `/simulateurs/si-j-avais-investi/${asset.slug}` }),
           faqJsonLd(faq),
         ].filter(Boolean)}
       />
       <PageIntro
         crumbs={crumbs}
-        title={`Et si tu avais investi 1 000 € sur ${asset.name} ?`}
+        kicker={`Calculateur de gains ${ofAsset(asset)}`}
+        title={`Et si tu avais investi 1 000 € ${onAsset(asset)} ?`}
         lede={`Choisis une somme et une date d’achat : le simulateur calcule ce qu’elle vaudrait aujourd’hui, à partir des cours mensuels de ${asset.name} convertis en euros.`}
         wide
       >
@@ -87,7 +88,7 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
       <div className={`wrap ${s.more}`}>
         <div className={s.layout}>
           <form className={`panel ${s.controls}`} onSubmit={(e) => e.preventDefault()} aria-label="Paramètres du calcul">
-            <h2>Ton investissement</h2>
+            <p className={s.formTitle}>Ton investissement</p>
             <RangeField label="Somme investie" value={st.montant} onChange={set('montant')} min={100} max={50000} step={100} suffix="€" />
             <div className="field">
               <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 600 }}>Date d’achat</span>
@@ -105,11 +106,11 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
           </form>
 
           <div className={s.results} aria-live="polite">
-            {loading && <div className="panel"><p className="muted">Chargement de l’historique de {asset.name}…</p></div>}
+            {loading && <div className="panel"><p className="muted">Chargement de l’historique {ofAsset(asset)}…</p></div>}
 
             {!loading && !result && (
               <div className={s.error} role="alert">
-                <h2>{points.length ? 'Cette date est trop récente' : `L’historique de ${asset.name} n’a pas pu être chargé`}</h2>
+                <h2>{points.length ? 'Cette date est trop récente' : `L’historique ${ofAsset(asset)} n’a pas pu être chargé`}</h2>
                 <p className="muted">
                   {points.length
                     ? `Choisis une date d’achat antérieure à ${monthLabel(lastM, true)} : il faut au moins deux clôtures mensuelles pour mesurer une évolution.`
@@ -154,7 +155,7 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
                     formatTooltip={(v) => eur(v)}
                     formatX={(m) => monthLabel(m)}
                     minZero
-                    ariaLabel={`Évolution de ${st.montant} € investis sur ${asset.name} en ${monthLabel(result.from, true)}`}
+                    ariaLabel={`Évolution de ${st.montant} € investis ${onAsset(asset)} en ${monthLabel(result.from, true)}`}
                   />
                 </div>
 
@@ -197,10 +198,10 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
         {table.length > 0 && (
           <section className="section" style={{ paddingBottom: 0 }} aria-labelledby="lump-table">
             <div className="prose" style={{ maxWidth: 'none' }}>
-              <h2 id="lump-table">1 000 € investis sur {asset.name} : ce qu’ils valent selon la date</h2>
+              <h2 id="lump-table">1 000 € investis {onAsset(asset)} : ce qu’ils valent selon la date</h2>
               <p>Valeur à fin {monthLabel(table[0].to, true)} d’un achat unique de 1 000 €, hors frais et fiscalité.</p>
             </div>
-            <div className={s.histScroll} tabIndex={0} role="region" aria-label={`1 000 € investis sur ${asset.name} selon la date d’achat`}>
+            <div className={s.histScroll} tabIndex={0} role="region" aria-label={`1 000 € investis ${onAsset(asset)} selon la date d’achat`}>
               <table className={s.histTable}>
                 <thead>
                   <tr>{['Achat', 'Valeur aujourd’hui', 'Évolution', 'Par an en moyenne', 'Pire baisse'].map((h) => <th key={h} scope="col">{h}</th>)}</tr>
@@ -223,7 +224,7 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
 
         <section className="section" style={{ paddingBottom: 0 }} aria-labelledby="about-asset">
           <div className="prose">
-            <h2 id="about-asset">{asset.name} en bref</h2>
+            <h2 id="about-asset">{capName(asset)} en bref</h2>
             <p>{asset.intro}</p>
             <ul>{asset.points.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
@@ -234,7 +235,7 @@ function LumpPage({ asset, initialHistory, table, faq, defaultStart }) {
               return t ? <Link key={slug} href={`/glossaire/${slug}`} className={s.chip}>{t.term}</Link> : null
             })}
           </div>
-          <Faq items={faq} title={`1 000 € sur ${asset.name} : questions fréquentes`} />
+          <Faq items={faq} title={`1 000 € ${onAsset(asset)} : questions fréquentes`} />
         </section>
       </div>
     </>
