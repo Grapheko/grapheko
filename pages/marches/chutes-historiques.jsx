@@ -166,7 +166,7 @@ export default function ChutesHistoriques({ rows, lastMonth, firstMonth, missing
   const faq = buildFaq(rows, lastMonth)
   const citation = `Grapheko, « ${TITLE} », données à fin ${monthLabel(lastMonth, true)}, ${SITE}${PATH}`
 
-  const description = `Les plus fortes chutes de ${rows.length} actifs (indices, actions, or, cryptos) et le temps pour retrouver leur sommet : crise de 2008, Covid, 2022. Calculs en euros, mis à jour chaque mois.`
+  const description = `Les plus fortes chutes de ${rows.length} actifs (indices, actions, or, cryptos) et le temps pour retrouver leur sommet après 2008, le Covid et 2022. En euros.`
   const dataset = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -202,6 +202,7 @@ export default function ChutesHistoriques({ rows, lastMonth, firstMonth, missing
       <Seo title={TITLE} description={description} jsonLd={[crumbsJsonLd(crumbs), dataset, faqJsonLd(faq)].filter(Boolean)} />
       <PageIntro
         crumbs={crumbs}
+        kicker="Étude : chutes historiques des marchés et temps de rattrapage"
         title="Combien de temps pour se remettre d’une chute ?"
         lede={`Les plus fortes baisses de ${rows.length} actifs, le temps qu’il a fallu pour retrouver le sommet, et ce que donne une détention de 1, 5 ou 10 ans. En euros, sur les vrais cours.`}
         wide
